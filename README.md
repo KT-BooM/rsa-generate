@@ -1,98 +1,197 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# RSA Encryption/Decryption API Service
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A NestJS-based REST API service that provides RSA encryption and decryption functionality using public/private key pairs.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
+
+- 🔐 RSA encryption using public key
+- 🔓 RSA decryption using private key
+- 📝 Input validation (payload length 0-2000 characters)
+- 📚 Swagger API documentation
+- 🧪 Comprehensive integration tests
+- ⚙️ Environment-based configuration
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This service provides secure RSA encryption and decryption through RESTful API endpoints. It splits encrypted data into two parts (data1, data2) for the response format and reconstructs them during decryption.
 
-## Project setup
+## API Endpoints
 
-```bash
-$ npm install
+### POST /get-encrypt-data
+Encrypts a payload using RSA public key.
+
+**Request Body:**
+```json
+{
+  "payload": "string (0-2000 characters)"
+}
 ```
 
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+**Response:**
+```json
+{
+  "successful": true,
+  "error_code": null,
+  "data": {
+    "data1": "string",
+    "data2": "string"
+  }
+}
 ```
 
-## Run tests
+### POST /get-decrypt-data
+Decrypts data using RSA private key.
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+**Request Body:**
+```json
+{
+  "data1": "string",
+  "data2": "string"
+}
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+**Response:**
+```json
+{
+  "successful": true,
+  "error_code": null,
+  "data": {
+    "payload": "string"
+  }
+}
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Setup
 
-## Resources
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+### 2. Environment Configuration
+Copy the example environment file and configure your RSA keys:
+```bash
+cp example.env .env
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Edit `.env` file with your RSA public and private keys:
+```env
+RSA_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
+[Your RSA Public Key]
+-----END PUBLIC KEY-----"
 
-## Support
+RSA_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
+[Your RSA Private Key]
+-----END RSA PRIVATE KEY-----"
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+> **Note:** You can generate RSA keys using tools like [cryptotools.net/rsagen](https://cryptotools.net/rsagen) or OpenSSL.
 
-## Stay in touch
+## Running the Application
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Development Mode
+```bash
+# Start in watch mode
+npm run start:dev
+```
+
+### Production Mode
+```bash
+# Build the project
+npm run build
+
+# Start production server
+npm run start:prod
+```
+
+### Other Commands
+```bash
+# Start without watch mode
+npm run start
+
+# Debug mode
+npm run start:debug
+```
+
+The application will be available at `http://localhost:3000`
+
+## API Documentation
+
+Once the application is running, you can access the Swagger API documentation at:
+```
+http://localhost:3000/docs
+```
+
+This interactive documentation allows you to:
+- View all available endpoints
+- Test the API directly from the browser
+- See request/response schemas
+- Understand parameter requirements
+
+## Running Tests
+
+### All Tests
+```bash
+npm run test
+```
+
+### Integration Tests
+```bash
+npm run test:e2e
+```
+
+### Test Coverage
+```bash
+npm run test:cov
+```
+
+### Watch Mode (for development)
+```bash
+npm run test:watch
+```
+
+## Code Quality
+
+### Linting
+```bash
+npm run lint
+```
+
+### Code Formatting
+```bash
+npm run format
+```
+
+## Project Structure
+
+```
+src/
+├── configs/
+│   ├── index.ts              # Environment configuration loader
+│   └── cryptography.ts       # RSA key configuration
+├── modules/
+│   └── cryptography/
+│       ├── controllers/       # API controllers
+│       ├── services/         # Business logic
+│       ├── dto/              # Data transfer objects
+│       └── cryptography.module.ts
+├── app.module.ts             # Main application module
+└── main.ts                   # Application bootstrap
+
+test/
+└── modules/
+    └── cryptography/
+        └── cryptography.controller.spec.ts  # Integration tests
+```
+
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `RSA_PUBLIC_KEY` | RSA Public Key in PEM format | Yes |
+| `RSA_PRIVATE_KEY` | RSA Private Key in PEM format | Yes |
+| `PORT` | Server port (default: 3000) | No |
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is [MIT licensed](LICENSE).

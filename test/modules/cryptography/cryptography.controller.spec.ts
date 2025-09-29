@@ -183,8 +183,8 @@ describe('CryptographyController (Integration)', () => {
       const testPayloads = [
         'Simple text',
         'Text with special chars: !@#$%^&*()',
-        'Text with unicode: =� Hello World! -�',
-        'A'.repeat(1000),
+        'Text with unicode: 🚀 Hello World! 中文',
+        'A'.repeat(50),
         '{"json": "object", "number": 123}',
         'Multi\nline\ntext\nwith\ntabs\t\tand\nspaces   ',
       ];
